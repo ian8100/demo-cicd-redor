@@ -46,3 +46,13 @@ Job en version 21:
 Job en version 25:
 
 `RAS`
+
+### Etape 9
+```
+❯ curl --request GET "localhost:8080/version"
+
+{"version":"0.1.0-SNAPSHOT"}⏎   
+```
+ ### Etape 10
+
+ Prédiction: Je pense que le job sera rouge car "actions/upload-artifact@v7" va echouer (à cause du mauvais path). La doc de "upload-artifact" indique la possibilité d'utiliser "if-no-files-found" avec une option "ignore". Je suppose donc que sans cette otpion la tâche va retrouner une erreur passant ainsi le job en rouge.
