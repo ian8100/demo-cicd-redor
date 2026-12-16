@@ -46,7 +46,7 @@ Job en version 21:
 Job en version 25:
 
 `RAS`
-
+## 4 — L'artifact (15 min)
 ### Etape 9
 ```
 ❯ curl --request GET "localhost:8080/version"
