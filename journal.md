@@ -4,19 +4,45 @@
 | Run     | Heure | Durée | Lien du run |
 | ------- | ----- | ----- | ----------- |
 | prévu   |     17:48  |   10 secondes    | —           |
-| 1er run |   18:10    |    18 secondes  |             |
-| 2e run  |    18:20   |    20 secondes   |             |
+| 1er run |   18:10    |    18 secondes  |      https://github.com/ian8100/demo-cicd-redor/actions/runs/49598650994/attempts/1       |
+| 2e run  |    18:20   |    20 secondes   |     https://github.com/ian8100/demo-cicd-redor/actions/runs/49598650994/     |
 
-Lors du premier run le cache Maven n'a pas été trouvé :
+#### Run 1
+Le cache Maven n'a pas été trouvé :
 
-` ##[debug]No file matched [**/.mvn/wrapper/maven-wrapper.properties] for the maven-wrapper cache, skipping. `
+` ligne 33 : maven cache is not found `
 
-> **Note :** le téléchargement aurait du rallonger le premier run par rapport aux deuxième selon moi (à cause du téléchargement du cache). Après vérification le setup-java contenant la ligne ci-dessus est bien le premier (18 secondes)
+Diagnostique : Du temps a été pris pour créer le cache
+
+#### Run 2
+Le cache maven éxiste et a été restauré :
+
+ligne 1102 : `Cache restored successfully`
+
+ligne 1103 : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
+
+Diagnostique : Le cache éxiste déjà, la restauration prend moins de temps que la création.
 
 
 ## 3 — La matrice (15 min)
 ### Etape 7
 Bon j'ai oublié de de faire ma prédiction avant de push mais selon moi en passant **maven.compiler.release** à **25** alors le job appelant la version **21** échoue.
 
-Erreur :
+#### maven.compiler.release -> 25
+
+Job en version 21:
+
 `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+
+Job en version 25:
+
+`RAS`
+
+#### maven.compiler.release -> 21
+Job en version 21:
+
+`RAS`
+
+Job en version 25:
+
+`RAS`
