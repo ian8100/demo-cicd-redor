@@ -100,3 +100,14 @@ Job en version 25:
 ### Etape 7
 Prédiction : Je pense que la quantité de méthode couvertes par les tests est d'au moins 80% (on couvre 5/6 méthodes). Donc selon moi le build passera.\
 Quelle méthode de Version aucun test n'appelle-t-elle ? -> nextPatch()
+
+## 4 — L'analyse statique, bloquante (30 min)
+### Etape 12
+```bash
+[ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+```
+Lien vers le run : https://github.com/ian8100/demo-cicd-redor/actions/runs/50101584407/job/154474371034?pr=1
+
+
+Interprétation : La règle reproche au code de ne pas avoir valider la condition vérifier par "check"
