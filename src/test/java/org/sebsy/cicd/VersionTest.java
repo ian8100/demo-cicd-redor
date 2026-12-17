@@ -68,4 +68,15 @@ class VersionTest {
     assertTrue(oneNinetyNine.compareTo(twoZeroZero) < 0);
   }
 
+  @Test
+  @DisplayName("a fix increments only the patch")
+  void next_patch_increments_only_the_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals(1, next.major());
+    assertEquals(4, next.minor());
+    assertEquals(3, next.patch());
+    assertEquals("1.4.3", next.toString());
+  }
+
 }
