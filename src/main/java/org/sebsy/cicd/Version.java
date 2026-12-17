@@ -46,15 +46,15 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return new Version(major + 1, 0, 0);
   }
 //------------------------
-  // @Override
-  // public int compareTo(Version other) {
-  //   int m = Integer.compare(major, other.major);
-  //   if (m != 0) {
-  //     return m;
-  //   }
-  //   int n = Integer.compare(minor, other.minor);
-  //   return n != 0 ? n : Integer.compare(patch, other.patch);
-  // }
+  @Override
+  public int compareTo(Version other) {
+    int m = Integer.compare(major, other.major);
+    if (m != 0) {
+      return m;
+    }
+    int n = Integer.compare(minor, other.minor);
+    return n != 0 ? n : Integer.compare(patch, other.patch);
+  }
 
   @Override
   public String toString() {
