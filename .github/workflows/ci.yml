@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: read
       checks: write      # dorny/test-reporter publie son rapport comme un check
+      issues: write
     runs-on: ubuntu-latest
     steps:  
       - uses: actions/checkout@v7
@@ -33,4 +34,12 @@ jobs:
         with:
           name: Tests (JDK ${{ matrix.java }})   # obligatoire, et distinct par JDK
           path: target/surefire-reports/*.xml
-          reporter: java-junit      
+          reporter: java-junit
+      - name: Open issue on main failure
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "CI failed on main (run #${{ github.run_number }})" \
+            --body "Workflow run #${{ github.run_number }} failed on \`main\` (JDK ${{ matrix.java }}): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"      
