@@ -13,11 +13,11 @@ class VersionTest {
   @Test
   @DisplayName("parse reads MAJOR.MINOR.PATCH")
   void parse_reads_the_three_numbers() {
-    Version version = Version.parse("1.4.2");
+    Version version = Version.parse("1.4.2");   // Executé
 
-    assertEquals(1, version.major());
-    assertEquals(4, version.minor());
-    assertEquals(2, version.patch());
+    assertEquals(1, version.major());      // Vérifié
+    assertEquals(4, version.minor());      // Vérifié
+    assertEquals(2, version.patch());      // Vérifié
   }
 
   @Test
@@ -39,4 +39,33 @@ class VersionTest {
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
   }
+
+  @Test
+  @DisplayName("check if major digit is incremented")
+  void next_major_increments_major_digit() {
+    Version next = Version.parse("1.4.2").nextMajor();
+    assertEquals("2.0.0", next.toString());
+  }
+
+  @Test
+  @DisplayName("zero version is accepted as a valid boundary")
+  void parse_accepts_zero_version() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+    assertEquals("0.0.0", version.toString());
+  }
+
+  @Test
+  @DisplayName("major bump overtakes high minor and patch versions")
+  void compare_2_0_0_is_greater_than_1_99_99() {
+    Version twoZeroZero = Version.parse("2.0.0");
+    Version oneNinetyNine = Version.parse("1.99.99");
+
+    assertTrue(twoZeroZero.compareTo(oneNinetyNine) > 0);
+    assertTrue(oneNinetyNine.compareTo(twoZeroZero) < 0);
+  }
+
 }

@@ -30,7 +30,7 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
       throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
     }
   }
-
+// ---------------------
   /** A fix: only the patch moves. */
   public Version nextPatch() {
     return new Version(major, minor, patch + 1);
@@ -42,7 +42,10 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
   }
 
   // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
-
+   public Version nextMajor() {
+    return new Version(major + 1, 0, 0);
+  }
+//------------------------
   @Override
   public int compareTo(Version other) {
     int m = Integer.compare(major, other.major);

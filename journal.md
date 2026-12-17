@@ -33,7 +33,9 @@ Bon j'ai oublié de de faire ma prédiction avant de push mais selon moi en pass
 
 Job en version 21:
 
-`[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+```bash
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
+```
 
 Job en version 25:
 
@@ -49,7 +51,7 @@ Job en version 25:
 `RAS`
 ## 4 — L'artifact (15 min)
 ### Etape 9
-```
+```bash
 ❯ curl --request GET "localhost:8080/version"
 
 {"version":"0.1.0-SNAPSHOT"}⏎   
@@ -91,6 +93,6 @@ Job en version 25:
   @Test
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
-    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));   // Executé
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));   // Executé ET Vérifié
   }
 ```
