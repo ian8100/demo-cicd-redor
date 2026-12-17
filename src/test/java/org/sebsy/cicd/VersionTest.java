@@ -67,5 +67,21 @@ class VersionTest {
     assertTrue(twoZeroZero.compareTo(oneNinetyNine) > 0);
     assertTrue(oneNinetyNine.compareTo(twoZeroZero) < 0);
   }
+/** ----------Tests en plus pour atteindre plus de 80% de couverture----------------- */
+  @Test
+  @DisplayName("negative version numbers are rejected")
+  void constructor_rejects_negative_numbers() {
+    assertThrows(IllegalArgumentException.class, () -> new Version(-1, 0, 0));
+    assertThrows(IllegalArgumentException.class, () -> new Version(0, -1, 0));
+    assertThrows(IllegalArgumentException.class, () -> new Version(0, 0, -1));
+  }
+
+  @Test
+  @DisplayName("equal versions compare to zero and equal minor compares patch")
+  void compare_handles_equal_versions_and_patch_tie_breaker() {
+    assertEquals(0, Version.parse("1.4.2").compareTo(Version.parse("1.4.2")));
+    assertTrue(Version.parse("1.4.3").compareTo(Version.parse("1.4.2")) > 0);
+  }
+
 
 }
