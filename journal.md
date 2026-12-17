@@ -96,3 +96,7 @@ Job en version 25:
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));   // Executé ET Vérifié
   }
 ```
+## 3 — Le seuil de couverture (20 min)
+### Etape 7
+Prédiction : Je pense que la quantité de méthode couvertes par les tests est d'au moins 80% (on couvre 5/6 méthodes). Donc selon moi le build passera.\
+Quelle méthode de Version aucun test n'appelle-t-elle ? -> nextPatch()
